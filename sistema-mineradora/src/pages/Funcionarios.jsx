@@ -1,43 +1,49 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import FuncionarioForm from '../components/FuncionarioForm';
 import FuncionarioCard from '../components/FuncionarioCard';
+import supabase from '../services/supabase';
 
 export default function Funcionarios() {
-  // Lista inicial de técnicos da mineradora em Crateús
-  const [listaFuncionarios, setListaFuncionarios] = useState([
-    { nome: 'Carlos Silva', cargo: 'Engenheiro de Minas' },
-    { nome: 'Ana Souza', cargo: 'Técnica em Segurança' }
-  ]);
+  const [listaFuncionarios, setListaFuncionarios] = useState([]);
 
-  // Esta função recebe os dados prontos vindos do componente de formulário
-  function adicionarNovoFuncionario(dadosDoFuncionario) {
-    setListaFuncionarios([...listaFuncionarios, dadosDoFuncionario]);
+  async function carregarFuncionarios() {
+    try {
+      const { data, error } = await supabase.from('funcionarios').select('*');
+      if (error) throw error;
+      setListaFuncionarios(data || []);
+    } catch (error) {
+      console.error('Erro ao buscar funcionários:', error.message);
+    }
+  }
+
+  useEffect(() => {
+    carregarFuncionarios();
+  }, []);
+
+  async function adicionarNovoFuncionario(dados) {
+    try {
+      const { error } = await supabase.from('funcionarios').insert([dados]);
+      if (error) throw error;
+      carregarFuncionarios();
+    } catch (error) {
+      alert('Erro ao cadastrar funcionário no banco!');
+      console.error(error);
+    }
   }
 
   return (
     <div style={{ padding: '30px', textAlign: 'center' }} className="animar-texto">
       <h2 style={{ color: '#0f4c81', marginBottom: '20px' }}>Gestão de Funcionários</h2>
       
-      {/* Acoplamos o componente de funcionalidade pura aqui */}
       <FuncionarioForm aoCadastrar={adicionarNovoFuncionario} />
 
       <h3 style={{ color: '#475569', textAlign: 'left', marginBottom: '20px' }}>
-        Equipe de Campo Registrada
+        Quadro de Colaboradores
       </h3>
 
-      {/* Grid de apresentação dos cards */}
-      <div style={{
-        display: 'flex',
-        gap: '20px',
-        flexWrap: 'wrap',
-        justifyContent: 'flex-start'
-      }}>
+      <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap', justifyContent: 'flex-start' }}>
         {listaFuncionarios.map((func, index) => (
-          <FuncionarioCard 
-            key={index} 
-            nome={func.nome} 
-            cargo={func.cargo} 
-          />
+          <FuncionarioCard key={func.id || index} nome={func.nome} cargo={func.cargo} />
         ))}
       </div>
     </div>

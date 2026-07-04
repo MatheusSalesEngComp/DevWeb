@@ -5,7 +5,7 @@ import imagem2 from '../assets/minas.jpeg';
 export default function Inicio() {
   return (
     <div style={{
-      padding: '20px 30px 40px 30px', // Reduzimos o topo para colar no menu
+      padding: '20px 30px 40px 30px', 
       backgroundColor: '#f8fafc',
       textAlign: 'center'
     }}>

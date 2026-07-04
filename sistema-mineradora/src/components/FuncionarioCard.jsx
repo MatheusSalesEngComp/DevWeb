@@ -13,7 +13,7 @@ export default function FuncionarioCard({ nome, cargo }) {
     }}>
       <h4 style={{ margin: '0 0 5px 0', color: '#1e293b', fontSize: '1.1rem' }}>{nome}</h4>
       <p style={{ margin: '0', color: '#64748b', fontSize: '0.9rem' }}>
-        {cargo}
+        <strong>Cargo:</strong> {cargo}
       </p>
     </div>
   );

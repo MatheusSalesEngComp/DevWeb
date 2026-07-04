@@ -14,8 +14,8 @@ export default function CidadeCard({ nome }) {
       alignItems: 'center',
       gap: '10px'
     }}>
-      <span style={{ color: '#0bc', fontSize: '1.2rem' }}></span>
-      {nome}
+      <span style={{ color: 'rgb(109, 120, 121)', fontSize: '1.2rem' }}>{nome}</span>
+      
     </div>
   );
 }

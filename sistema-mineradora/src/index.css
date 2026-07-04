@@ -135,7 +135,6 @@ code {
   }
 }
 
-/* Classes que vamos usar no código */
 .animar-texto {
   animation: subirSuave 0.8s ease-out forwards;
 }
